@@ -1,0 +1,7 @@
+# Baseline for comparison: build and run in one JDK image (no multi-stage)
+FROM eclipse-temurin:17-jdk-alpine
+WORKDIR /app
+COPY . .
+RUN ./gradlew bootJar && cp build/libs/*.jar app.jar
+EXPOSE 8080
+ENTRYPOINT ["java", "-jar", "app.jar"]
